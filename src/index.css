@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    font-family:
+      'Inter',
+      'PingFang SC',
+      'Microsoft YaHei',
+      -apple-system,
+      BlinkMacSystemFont,
+      'Segoe UI',
+      sans-serif;
+    background-color: #050a12;
+    background-image:
+      radial-gradient(ellipse 75% 55% at 35% 18%, rgba(16, 185, 129, 0.09), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 88% 12%, rgba(34, 211, 238, 0.06), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 75% 88%, rgba(239, 68, 68, 0.05), transparent 70%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family:
+      'JetBrains Mono',
+      'Fira Code',
+      'Cascadia Code',
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      monospace;
+  }
+}
+
+@keyframes radar-sweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.9;
+  }
+  70% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes arc-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-radar-sweep {
+  transform-origin: 310px 225px;
+  animation: radar-sweep 5.5s linear infinite;
+}
+
+.animate-radar-paused {
+  animation-play-state: paused;
+}
+
+.animate-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-arc-flow {
+  animation: arc-flow 1.4s linear infinite;
+}
+
+/* Custom sleek dark radar scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070e1a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e2d44;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2f4669;
+}
+
+/* Custom timeline range slider */
+input[type='range'].chaos-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].chaos-scrubber::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+input[type='range'].chaos-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5px;
+  border-radius: 9999px;
+  background: #34d399;
+  border: 2px solid #050a12;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
+}
+
+input[type='range'].chaos-scrubber::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #34d399;
+  border: 2px solid #050a12;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.85);
+}

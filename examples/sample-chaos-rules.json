@@ -1,0 +1,11 @@
+{
+  "fault503Rate": 0.35,
+  "fault503Models": ["gemini-4-carbon-high", "gemini-4-argon-high"],
+  "retryAfterSeconds": 4,
+  "malformedToolRate": 0.2,
+  "slowMs": 120,
+  "stallMs": 0,
+  "abortMidStream": false,
+  "cacheBustRate": 0.15,
+  "seed": 42
+}
